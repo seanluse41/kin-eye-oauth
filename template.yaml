@@ -1,0 +1,54 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Kintone OAuth backend for kin-eye desktop app
+
+Globals:
+  Function:
+    Runtime: nodejs24.x
+    Timeout: 10
+    Environment:
+      Variables:
+        NODE_ENV: development
+
+Resources:
+
+  OAuthCallbackFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/callback.handler
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /callback
+            Method: GET
+
+  TokenExchangeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/token-exchange.handler
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /exchange
+            Method: POST
+
+  TokenRefreshFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/token-refresh.handler
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /refresh
+            Method: POST
+
+Outputs:
+  ApiUrl:
+    Description: API Gateway URL
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod"
+  CallbackUrl:
+    Description: Register this as your Kintone OAuth Redirect Endpoint
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/callback"
