@@ -3,6 +3,11 @@ Transform: AWS::Serverless-2016-10-31
 Description: Kintone OAuth backend for kin-eye desktop app
 
 Globals:
+  Api:
+    Cors:
+      AllowMethods: "'GET,POST,OPTIONS'"
+      AllowHeaders: "'Content-Type'"
+      AllowOrigin: "'*'"
   Function:
     Runtime: nodejs24.x
     Timeout: 10
